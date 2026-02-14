@@ -11,9 +11,10 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            height: 100vh;
+            min-height: 100vh; /* Changed to allow scrolling for tall photos */
             margin: 0;
-            overflow: hidden;
+            padding: 20px 0;
+            overflow-x: hidden; /* Prevents side-scrolling from heart rain */
         }
 
         /* Loading Screen */
@@ -81,15 +82,16 @@
         }
 
         .final-btn {
-            background-color: #9d4edd; /* A nice purple for the finale */
+            background-color: #9d4edd;
             margin-top: 10px;
         }
 
+        /* Photo Styling Fix */
         #reward-image {
             margin-top: 20px;
             width: 100%;
-            max-height: 250px;
-            object-fit: cover;
+            max-height: none; /* Allows the full height of the photo */
+            object-fit: contain; /* Ensures the whole image is visible */
             border-radius: 15px;
             display: none;
             animation: popIn 0.6s ease-out;
@@ -130,7 +132,8 @@
 
     <script>
         // --- 1. CONFIGURATION ---
-        const YOUTUBE_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; // PASTE YOUR LINK HERE
+        // I've kept the Rickroll link as a placeholder—swap it with your actual song!
+        const YOUTUBE_URL = "https://www.youtube.com/watch?v=dQw4w9WgXcQ"; 
 
         const quizData = [
             {
@@ -204,11 +207,9 @@
                         btn.onclick = handleLogic;
                     };
                 } else {
-                    // FINAL CELEBRATION
                     document.getElementById("header-message").innerText = "Happy Valentine's Day!";
                     document.getElementById("question-text").innerText = "I have one more surprise for you...";
                     
-                    // Replace input and button with the final link button
                     document.getElementById("quiz-area").innerHTML = `
                         <button class="final-btn" onclick="window.open('${YOUTUBE_URL}', '_blank')">
                             Click for a Surprise! 🎵
